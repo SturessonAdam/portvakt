@@ -1,6 +1,8 @@
 # Portvakt
 
-En liten menyradsapp som visar vilka dev-servrar som är igång, vem som startade dem och hur länge de har körts. Den finns för att Claude-sessioner ofta lämnar servrar igång.
+*English: [README.en.md](README.en.md)*
+
+En liten menyradsapp för macOS som visar vilka dev-servrar som är igång, vem som startade dem och hur länge de har körts. Den finns för att Claude-sessioner ofta lämnar servrar igång.
 
 ## Vad den visar
 
@@ -12,13 +14,27 @@ Allt grupperas per git-repo eller worktree. Siffran i menyraden är antalet sake
 
 **Stäng** avslutar hela processträdet: först med SIGTERM, och efter tre sekunder med SIGKILL för det som fortfarande lever. Om en Claude-session startade jobbet märker den att det avslutades och svarar kort. Om du stänger flera samtidigt med **Stäng alla** får sessionen beskedet en gång.
 
-## Bygga och installera
+## Krav
 
+- macOS 15 eller senare.
+- Swift 6.2 eller senare. Det följer med Xcode 26, eller med Command Line Tools för Xcode 26 om du inte vill ha hela Xcode (`xcode-select --install`). Kontrollera med `swift --version`.
+- Claude Code behövs bara för Claude-delen. Utan det visar appen ändå föräldralösa processer och servrar som startats i en terminal.
+
+## Installera
+
+    git clone https://github.com/SturessonAdam/portvakt
+    cd portvakt
     ./build.sh --install
 
-Det kräver bara Command Line Tools, inte Xcode. Appen hamnar i `~/Applications` och lägger sig som inloggningsobjekt första gången den startar. Det går att stänga av i panelen.
+Appen byggs på din egen dator, så macOS varnar inte för en okänd utvecklare. Den hamnar i `~/Applications` och lägger sig som inloggningsobjekt första gången den startar. Det går att stänga av i panelen.
 
-macOS frågar en gång om appen får läsa skrivbordsmappen. Appen behöver det för att hitta git-repot som en server körs i. Svarar du nej grupperas servrarna per mapp i stället.
+macOS kan fråga en gång om appen får läsa skrivbordsmappen. Appen behöver det för att hitta git-repot som en server körs i. Svarar du nej grupperas servrarna per mapp i stället. Efter en ombyggnad kan frågan komma igen.
+
+Uppdatera med `git pull` och sedan `./build.sh --install`.
+
+## Ta bort
+
+Bocka ur **Starta vid inloggning** i panelen, välj **Avsluta Portvakt** och radera `~/Applications/Portvakt.app`.
 
 ## Testa från terminalen
 
